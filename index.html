@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps Insiders | Interactive Platform</title>
+
+<style>
+:root {
+    --bg: #080d1a;
+    --card: #121e33;
+    --text: #ffffff;
+    --muted: #aab8ca;
+    --accent: #38bdf8;
+    --nav: #10182b;
+}
+
+.light {
+    --bg: #edf4fc;
+    --card: #ffffff;
+    --text: #142238;
+    --muted: #53647a;
+    --accent: #0284c7;
+    --nav: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    transition: .3s;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: var(--nav);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #0002;
+}
+
+.logo {
+    color: var(--accent);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.navlinks {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navlinks a {
+    text-decoration: none;
+    color: var(--text);
+}
+
+.navlinks a:hover {
+    color: var(--accent);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    background: var(--accent);
+    color: white;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: .85;
+    transform: translateY(-2px);
+}
+
+.menu {
+    display: none;
+    font-size: 23px;
+}
+
+.hero {
+    min-height: 580px;
+    padding: 70px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle, #153b64, var(--bg) 72%);
+}
+
+.hero small {
+    color: var(--accent);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 70px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    max-width: 650px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.typing {
+    color: var(--accent);
+    min-height: 35px;
+    margin-top: 15px;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    padding: 14px 25px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+section {
+    padding: 75px 7%;
+}
+
+.heading {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 35px;
+}
+
+.heading span {
+    color: var(--accent);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    text-align: center;
+}
+
+.stat {
+    padding: 25px;
+    background: var(--card);
+    border-radius: 12px;
+}
+
+.stat h2 {
+    color: var(--accent);
+    font-size: 38px;
+}
+
+.stat p {
+    color: var(--muted);
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.filters button.active {
+    background: #0369a1;
+    outline: 2px solid var(--accent);
+}
+
+.search {
+    display: block;
+    width: min(450px, 100%);
+    padding: 14px;
+    margin: 0 auto 35px;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 16px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 23px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 27px;
+    transition: .3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 30px #0ea5e922;
+}
+
+.card .icon {
+    font-size: 42px;
+    margin-bottom: 17px;
+}
+
+.card h3 {
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.card button {
+    margin-top: 20px;
+}
+
+.about {
+    background: var(--nav);
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.contact {
+    max-width: 650px;
+    margin: auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #64748b;
+    background: var(--card);
+    color: var(--text);
+    font-size: 15px;
+}
+
+.contact textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+footer {
+    padding: 25px;
+    background: var(--nav);
+    color: var(--muted);
+    text-align: center;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--card);
+    padding: 35px;
+    border-radius: 15px;
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+}
+
+.close {
+    float: right;
+    font-size: 24px;
+    background: transparent;
+    color: var(--text);
+}
+
+#toast {
+    visibility: hidden;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #0f9f6e;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 9px;
+    z-index: 300;
+}
+
+#toast.show {
+    visibility: visible;
+    animation: fade .4s;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .7s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 750px) {
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .navlinks {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .navlinks.open {
+        display: flex;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">⚡ DEVOPS INSIDERS</div>
+
+    <div class="navlinks" id="navlinks">
+        <a href="#home">Home</a>
+        <a href="#stats">Statistics</a>
+        <a href="#services">Technologies</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+        <button onclick="toggleTheme()" id="themeBtn">☀️ Theme</button>
+        <button class="menu" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <small>WELCOME TO THE FUTURE OF TECHNOLOGY</small>
+
+    <h1>Build. Deploy. <span>Automate.</span></h1>
+
+    <p>
+        Learn modern cloud computing, DevOps automation,
+        Infrastructure as Code and enterprise technologies.
+    </p>
+
+    <div class="typing" id="typing"></div>
+
+    <a href="#services" class="btn">Explore Technologies →</a>
+</section>
+
+<!-- STATISTICS -->
+
+<section id="stats" class="reveal">
+    <h2 class="heading">Our <span>Journey</span></h2>
+
+    <div class="stats">
+        <div class="stat">
+            <h2 class="counter" data-target="15">0</h2>
+            <p>Technologies</p>
+        </div>
+
+        <div class="stat">
+            <h2 class="counter" data-target="50">0</h2>
+            <p>Projects</p>
+        </div>
+
+        <div class="stat">
+            <h2 class="counter" data-target="100">0</h2>
+            <p>Learning Resources</p>
+        </div>
+
+        <div class="stat">
+            <h2 class="counter" data-target="24">0</h2>
+            <p>Hours of Learning</p>
+        </div>
+    </div>
+</section>
+
+<!-- TECHNOLOGIES -->
+
+<section id="services" class="reveal">
+    <h2 class="heading">Explore <span>Technologies</span></h2>
+
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="🔍 Search Azure, Docker, Terraform..."
+        oninput="filterCards()"
+    >
+
+    <div class="filters">
+        <button class="active" onclick="setFilter('all',this)">All</button>
+        <button onclick="setFilter('cloud',this)">Cloud</button>
+        <button onclick="setFilter('devops',this)">DevOps</button>
+        <button onclick="setFilter('security',this)">Security</button>
+    </div>
+
+    <div class="cards" id="cards">
+
+        <div class="card" data-category="cloud" data-name="azure">
+            <div class="icon">☁️</div>
+            <h3>Microsoft Azure</h3>
+            <p>Cloud infrastructure, networking and enterprise services.</p>
+            <button onclick="showDetails(event,'Azure','Explore VMs, VNets, NSGs, AKS, Key Vault, Azure Monitor and more.')">Explore More</button>
+        </div>
+
+        <div class="card" data-category="devops" data-name="docker">
+            <div class="icon">🐳</div>
+            <h3>Docker</h3>
+            <p>Containerization, images, volumes and networking.</p>
+            <button onclick="showDetails(event,'Docker','Learn Dockerfiles, images, containers, volumes, networks and Docker Compose.')">Explore More</button>
+        </div>
+
+        <div class="card" data-category="devops" data-name="terraform">
+            <div class="icon">🏗️</div>
+            <h3>Terraform</h3>
+            <p>Infrastructure as Code and automated provisioning.</p>
+            <button onclick="showDetails(event,'Terraform','Master providers, resources, variables, modules, state and remote backends.')">Explore More</button>
+        </div>
+
+        <div class="card" data-category="devops" data-name="kubernetes">
+            <div class="icon">☸️</div>
+            <h3>Kubernetes</h3>
+            <p>Container orchestration and production scaling.</p>
+            <button onclick="showDetails(event,'Kubernetes','Explore Pods, Deployments, Services, Ingress, HPA and AKS.')">Explore More</button>
+        </div>
+
+        <div class="card" data-category="devops" data-name="cicd">
+            <div class="icon">🚀</div>
+            <h3>CI/CD Pipeline</h3>
+            <p>Automated build, test and application deployment.</p>
+            <button onclick="showDetails(event,'CI/CD','Learn YAML pipelines, agents, stages, jobs, artifacts and deployment strategies.')">Explore More</button>
+        </div>
+
+        <div class="card" data-category="security" data-name="devsecops">
+            <div class="icon">🔐</div>
+            <h3>DevSecOps</h3>
+            <p>Security scanning and secrets management.</p>
+            <button onclick="showDetails(event,'DevSecOps','Explore SonarQube, Mend, Key Vault, RBAC and security scanning.')">Explore More</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about reveal" id="about">
+    <h2 class="heading">About <span>Us</span></h2>
+    <p>
+        DevOps Insiders is a technology learning platform focused on
+        Cloud Computing, DevOps, Automation, Infrastructure as Code
+        and Enterprise Architecture.
+
+        Our goal is to make complex technologies easy to understand
+        through practical learning and real-world projects.
+    </p>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact reveal" id="contact">
+    <h2 class="heading">Contact <span>Us</span></h2>
+
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Write your message..." required></textarea>
+        <button type="submit">Send Message →</button>
+    </form>
+</section>
+
+<footer>
+    © 2026 DevOps Insiders | Designed for Cloud Engineers ❤️
+</footer>
+
+<!-- POPUP -->
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal()">×</button>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription" style="margin-top:20px;line-height:1.7"></p>
+        <button onclick="closeModal()" style="margin-top:25px">Got it!</button>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+
+// Typing animation
+const words = ["Cloud Computing ☁️", "DevOps Automation ⚙️",
+               "Infrastructure as Code 🏗️", "CI/CD Pipelines 🚀"];
+
+let wordIndex = 0;
+let charIndex = 0;
+
+function typeEffect() {
+    const current = words[wordIndex];
+
+    document.getElementById("typing").textContent =
+        current.substring(0, charIndex++);
+
+    if (charIndex > current.length) {
+        charIndex = 0;
+        wordIndex = (wordIndex + 1) % words.length;
+        setTimeout(typeEffect, 1000);
+    } else {
+        setTimeout(typeEffect, 90);
+    }
+}
+
+typeEffect();
+
+// Theme switch
+function toggleTheme() {
+    document.body.classList.toggle("light");
+
+    document.getElementById("themeBtn").textContent =
+        document.body.classList.contains("light")
+        ? "🌙 Dark" : "☀️ Theme";
+}
+
+// Mobile navigation
+function toggleMenu() {
+    document.getElementById("navlinks").classList.toggle("open");
+}
+
+// Filters
+let selectedCategory = "all";
+
+function setFilter(category, button) {
+    selectedCategory = category;
+
+    document.querySelectorAll(".filters button").forEach(btn =>
+        btn.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    filterCards();
+}
+
+function filterCards() {
+    const search = document.getElementById("search").value.toLowerCase();
+
+    document.querySelectorAll(".card").forEach(card => {
+        const category = card.dataset.category;
+        const name = card.dataset.name;
+
+        const categoryMatch =
+            selectedCategory === "all" || category === selectedCategory;
+
+        const searchMatch = name.includes(search);
+
+        card.style.display =
+            categoryMatch && searchMatch ? "block" : "none";
+    });
+}
+
+// Modal popup
+function showDetails(event, title, description) {
+    event.stopPropagation();
+
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalDescription").textContent = description;
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+document.getElementById("modal").addEventListener("click", function(e) {
+    if (e.target === this) closeModal();
+});
+
+// Toast notification
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => toast.classList.remove("show"), 3000);
+}
+
+// Statistics counter
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.counted) {
+            entry.target.dataset.counted = "true";
+
+            const target = Number(entry.target.dataset.target);
+            let count = 0;
+
+            const increment = Math.max(1, Math.ceil(target / 50));
+
+            const timer = setInterval(() => {
+                count = Math.min(count + increment, target);
+                entry.target.textContent = count + "+";
+
+                if (count >= target) clearInterval(timer);
+            }, 30);
+        }
+    });
+}, {threshold: 0.5});
+
+document.querySelectorAll(".counter").forEach(counter => observer.observe(counter));
+
+// Scroll reveal
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, {threshold: 0.1});
+
+document.querySelectorAll(".reveal").forEach(el =>
+    revealObserver.observe(el)
+);
+
+// Contact form validation
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+        showToast("Please fill all fields!");
+        return;
+    }
+
+    showToast("Form validated! Backend integration required to send.");
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
